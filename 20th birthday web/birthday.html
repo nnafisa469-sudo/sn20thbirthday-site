@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Adventure 💖</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'EB Garamond', Garamond, sans-serif; /* Garamond font */
+  background-image: url('https://i.pinimg.com/1200x/29/83/51/2983515d7312d8c71f584c319a522ca2.jpg'); /* your background */
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  
+  display: flex;              /* use flex to center content */
+  flex-direction: column;     /* stack items vertically */
+  justify-content: center;    /* vertical centering */
+  align-items: center;        /* horizontal centering */
+  text-align: center;         /* center all text */
+  color: white;
+}
+
+/* Music Button Styles */
+#musicBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+    background: url("https://i.pinimg.com/1200x/4d/7f/ae/4d7fae942350dcaf36b81c958a28e3b2.jpg") no-repeat center;
+    background-size: cover;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 999;
+    animation: spin 6s linear infinite;
+    animation-play-state: paused;
+}
+
+#musicBtn.playing {
+    animation-play-state: running;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+
+
+
+/* Headings bigger */
+h1, h2, h3 {
+  font-size: 2.5rem;
+  margin: 10px 0;
+}
+
+/* Paragraphs / messages bigger */
+p {
+  font-size: 2rem;
+  line-height: 1.5;
+  margin: 20px 0;
+  max-width: 600px;  /* keeps long text from stretching too wide */
+}
+
+/* Buttons bigger */
+button {
+  font-size: 1.5rem;
+  padding: 15px 25px;
+  margin: 10px 0;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.hidden { display:none; }
+
+.card {
+  width:60px;
+  height:60px;
+  background:rgb(26, 100, 67);
+  display:inline-block;
+  margin:5px;
+  font-size:30px;
+  cursor:pointer;
+  border-radius:10px;
+  box-shadow: 2px 2px 5px #000000;
+  vertical-align: middle;
+}
+
+button {
+  padding:12px 21px;
+  margin:8px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  background:#7a3333;
+  color:rgb(249, 246, 247);
+  font-size:15px;
+  font-family: 'Press Start 2P', 'Courier New', monospace; /* Pixel-style font for buttons */
+  box-shadow:2px 2px 5px #020202;
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+h1,h2,h3,p {
+  color:whitesmoke;
+  text-shadow:1px 1px #000000;
+}
+
+img { width:50px; vertical-align: middle; }
+</style>
+</head>
+
+<!-- 🎵 AUDIO FILE -->
+<audio id="bgMusic" src="Garden Kisses.mp3"></audio>
+
+<!-- 💿 MUSIC BUTTON -->
+<div id="musicBtn"></div>
+
+
+<body>
+
+<!-- Home Screen -->
+<div id="home">
+<h1>Happy Birthday, Amar Shomudro! ❤️</h1>
+<p>A little adventure awaits you...</p>
+<button onclick="startGame()">Open The Letter 🎁</button>
+</div>
+
+<!-- Level Buttons -->
+<div id="levels" class="hidden">
+<h2>Complete all levels to unlock your surprise 💌</h2>
+<button onclick="level1()">Level 1</button>
+<button id="lvl2" onclick="level2()" disabled>Level 2 </button>
+<button id="lvl3" onclick="level3()" disabled>Level 3 </button>
+</div>
+
+<!-- Game Container -->
+<div id="game" class="hidden"></div>
+
+<!-- Love Letter -->
+<div id="letter" class="hidden">
+<h2>You found it 🤭💖</h2>
+<p style="font-size:21px; line-height:1.5; color:#fff; text-shadow:1px 1px #000000; max-width:600px; margin:0 auto;">
+💐💕🎂💋Happy 20th Birthday!!!💋💕🎂💐<br><br>
+Today is not just about you turning a year older; it is about celebrating the incredible person you have become. As you leave your teens behind and step into this new decade, I want you to know how much I truly treasure you. Amar Shomudro, my eternal ocean. Just like the sea, your heart is vast, deep, and full of a kind of beauty that words can barely capture. Whether life is calm or the waves are high, being by your side is the only place I ever want to be. You are my peace, my strength, and my greatest adventure. I hope your 20s are filled with as much light and joy as you bring into my life every single day. I am so proud of the man you are, and I can't wait to see all the amazing things you will achieve in this next chapter. I love you more than the tides love the shore. Te amo muchisimo💋❤️.<br><br>
+Your Norika ❤️
+</p>
+</div>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+// Start Game
+function startGame(){
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("levels").classList.remove("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  document.getElementById("game").innerHTML="<p>Click Level 1 to start!</p>";
+}
+
+// Music Button Logic
+const musicBtn = document.getElementById("musicBtn");
+const music = document.getElementById("bgMusic");
+
+musicBtn.addEventListener("click", function() {
+
+    if (music.paused) {
+        music.play();
+        musicBtn.classList.add("playing");
+    } else {
+        music.pause();
+        musicBtn.classList.remove("playing");
+    }
+
+});
+
+
+
+// Celebrate Confetti
+function celebrate(){
+  confetti({ particleCount:100, spread:70, origin:{y:0.6}});
+}
+
+// LEVEL 1: Memory Match (3x9 grid, emojis only)
+let symbols = ["❤️","⭐","🎂","🎉","🥳","💖","🍰","🎁","😍"];
+let cards = [...symbols, ...symbols]; // duplicate each emoji
+cards.sort(() => Math.random() - 0.5);
+
+let flipped = [];
+let matched = 0;
+
+function level1() {
+  document.getElementById("game").classList.remove("hidden");
+  document.getElementById("game").innerHTML = "<h3>Level 1: Match all the cards!</h3>";
+
+  let gameDiv = document.getElementById("game");
+
+  // Clear previous cards
+  let cardContainer = document.createElement("div");
+  cardContainer.style.display = "grid";
+  cardContainer.style.gridTemplateColumns = "repeat(9, 60px)";
+  cardContainer.style.gridGap = "5px";
+  cardContainer.style.justifyContent = "center";
+  cardContainer.id = "card-container";
+
+  gameDiv.appendChild(cardContainer);
+
+  // Add each card
+  cards.forEach((sym) => {
+    let div = document.createElement("div");
+    div.className = "card";
+    div.onclick = () => flip(div, sym);
+    cardContainer.appendChild(div);
+  });
+
+  // Status message
+  let msg = document.createElement("p");
+  msg.id = "level1-msg";
+  msg.style.color = "#fff";
+  msg.style.fontSize = "18px";
+  msg.style.marginTop = "20px";
+  gameDiv.appendChild(msg);
+}
+
+function flip(card,sym){
+  if(flipped.length<2){
+    card.innerHTML=sym;
+    flipped.push({card,sym});
+    if(flipped.length==2){
+      setTimeout(checkMatch,500);
+    }
+  }
+}
+
+function checkMatch(){
+  let [a,b]=flipped;
+  if(a.sym==b.sym){
+    matched++;
+    if(matched==9){
+      document.getElementById("lvl2").disabled = false; // unlock level 2
+      document.getElementById("level1-msg").innerHTML = "🎉 Level 1 Complete! Click Level 2 to continue.";
+      confetti({ particleCount:100, spread:70, origin:{y:0.6} });
+    }
+  } else {
+    a.card.innerHTML="";
+    b.card.innerHTML="";
+  }
+  flipped=[];
+}
+
+// LEVEL 2: Multiple Choice (Custom Funny Question)
+function level2(){
+  document.getElementById("game").innerHTML=`
+    <h3>Level 2: Who do I text the most beside you?</h3>
+    <button onclick="quiz('a')">A. My habibi</button>
+    <button onclick="quiz('b')">B. My husband</button>
+    <button onclick="quiz('c')">C. My papacitoooo</button>
+    <button onclick="quiz('d')">D. You know the damn answer 🤨</button>
+    <p id="level2-msg" style="color:white; font-size:18px; margin-top:20px;"></p>
+  `;
+}
+
+function quiz(ans){
+  if(ans=="d"){
+    document.getElementById("lvl3").disabled=false; // unlock level 3
+    document.getElementById("level2-msg").innerHTML = "💖 Duhh! You're all of them🤭💋❤️";
+    confetti({ particleCount:100, spread:70, origin:{y:0.6} });
+  } else {
+    document.getElementById("level2-msg").innerHTML = "❌ Try again 😜";
+  }
+}
+
+// LEVEL 3: Click 7 Reasons
+let clicked = 0;
+
+function level3(){
+  document.getElementById("game").innerHTML=`
+    <h3>Reasons why I love you❤️💕💋 — click the correct answers 💕</h3>
+    <div id="reasons-container" style="display:flex; flex-direction:column; align-items:center; margin-top:20px;">
+      <button class="reason-btn" onclick="reason3(this)">Your smile😁</button>
+      <button class="reason-btn" onclick="reason3(this)">Your laugh🤣</button>
+      <button class="reason-btn" onclick="reason3(this)">Your kindness🥰</button>
+      <button class="reason-btn" onclick="reason3(this)">Your hugs🤗</button>
+      <button class="reason-btn" onclick="reason3(this)">Your voice🫦</button>
+      <button class="reason-btn" onclick="reason3(this)">Your heart❤️😍</button>
+      <button class="reason-btn" onclick="reason3(this)">Your humor🤪🫧</button>
+    </div>
+    <button id="open-letter" style="
+      margin-top:20px; padding:15px 25px; border:none; border-radius:15px; 
+      background:grey; color:white; font-size:18px; cursor:not-allowed;" 
+      onclick="unlockLetter()" disabled>Open Letter 💌</button>
+    <p id="level3-msg" style="color:white; font-size:18px; margin-top:20px;"></p>
+  `;
+}
+
+function reason3(btn){
+  // disable button after click
+  btn.disabled = true;
+  btn.style.backgroundColor = "#ffcccc"; // mark it as clicked
+  btn.innerHTML = "✅ " + btn.innerText; // show checkmark
+  clicked++;
+  
+  // if all 7 are clicked
+  if(clicked === 7){
+    document.getElementById("level3-msg").innerHTML = "🎉 All correct! You can now open the letter.";
+    let openBtn = document.getElementById("open-letter");
+    openBtn.style.backgroundColor = "#ff4d4d"; // red when unlocked
+    openBtn.style.cursor = "pointer";
+    openBtn.disabled = false;
+    confetti({ particleCount:100, spread:70, origin:{y:0.6} });
+  }
+}
+
+// Unlock the Letter
+function unlockLetter(){
+  document.getElementById("levels").classList.add("hidden");
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("letter").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
